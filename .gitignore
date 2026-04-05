@@ -1,0 +1,21 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Compiled Java class files
+*.class
+
+# Build output
+/build/
+/dist/
+/target/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
