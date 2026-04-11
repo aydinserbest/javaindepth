@@ -18,16 +18,16 @@ public class BasicArrays {
     static int[] scoresOfStudents; // this is an array reference variable, it can hold the reference to an array object,
     // but it is not initialized yet, so it is null by default.
 
-
     public static void main(String[] args) {
         //firstWayOfArrayInitialization();
         //secondWayOfArrayInitialization();
         //thirdWayOfArrayInitialization();
 
-       // System.out.println(scoresOfStudents[0]); // this will throw a NullPointerException, because scoresOfStudents is null,
+        // System.out.println(scoresOfStudents[0]); // this will throw a NullPointerException, because scoresOfStudents is null,
         // and we are trying to access the first element of the array, which is not allowed in Java, because it is null.
 
-        printArray();
+        //printArray();
+        //secondWayOfArrayInitialization();
     }
 
     private static void firstWayOfArrayInitialization() {
@@ -69,7 +69,7 @@ public class BasicArrays {
         scores[0] = 95; // this will assign the value 95 to the first element of the array, which is Midterm-1,
         System.out.println("\nAfter updating Midterm-1 score:");
         System.out.println("Midterm-1: " + scores[0]); // this will print the first element of the array, which is now updated to 95,
-      //  scores[1] = 100L; // this line will cause a compile-time error, because we are trying to assign a long value (100L) to an int array (scores), which is not allowed in Java,
+        //  scores[1] = 100L; // this line will cause a compile-time error, because we are trying to assign a long value (100L) to an int array (scores), which is not allowed in Java,
         // because long is a larger data type than int, and it cannot be implicitly converted to int without explicit casting, and it will cause a compile-time error.
         scores[2] = (int) 100L; // this will assign the value 100 to the second element of the array, which is Midterm-2, after casting the long value to int,
 
@@ -78,6 +78,7 @@ public class BasicArrays {
         System.out.println(scores[3]);
 
     }
+
     private static void secondWayOfArrayInitialization() {
         //array initialization using array literal
 
@@ -85,7 +86,11 @@ public class BasicArrays {
         //if you do , you will get an compile-time error, because you cannot specify the size of the array when you are using the array literal to initialize the array, because it is determined by the number of elements in the array literal, which is 5 in this case,
         //the size will be inferred from the number of elements in the array literal, implicitly
         System.out.println("Midterm-1: " + scores[0]);
+        System.out.println("# exams: " + scores.length); // this will print the length of the array, which is 5, because there are 5 elements in the array literal,
+        //length is a property of the array object, it returns the number of elements in the array, and it is not a method,
+        // so we do not use parentheses when we access it, we just use scores.length, not scores.length(),
     }
+
     private static void thirdWayOfArrayInitialization() {
         int[] scores = {85, 90, 78, 92, 88}; // this creates an array of integers with the values 85, 90, 78, 92, and 88,
         // the size of the array is determined by the number of elements in the array literal, which is 5 in this case,
@@ -96,6 +101,7 @@ public class BasicArrays {
         System.out.println("Final : " + scores[3]); // this will print the fourth element of the array, which is 92,
         System.out.println("Project : " + scores[4]); // this will print the fifth element of the array, which is 88,
     }
+
     static void printArray() {
         int[] scores = {85, 90, 78, 92, 88};
         System.out.println(scores); // prints memory address e.g. [I@7b23ec81, not the elements.
@@ -107,6 +113,53 @@ public class BasicArrays {
         // it iterates over each element, converts them to String, and returns a single formatted String like "[85, 90, 78, 92, 88]".
         // unlike plain println(scores), it does not call toString() on the array object itself,
         // so it bypasses the [type_code]@[hashcode] output and prints the actual contents instead.
+    }
+
+    static void studentArrayFirstOption() {
+        Student[] students = new Student[3]; // this creates an array of Student objects with a size of 3, but the elements are not initialized yet, so they are null by default.
+        students[0] = new Student(); // this will create a new Student object and assign it to the first element of the array,
+        students[1] = new Student(); // this will create a new Student object and assign it to the second element of the array,
+        students[2] = new Student(); // this will create a new Student object and assign it to the third element of the array,
+        // now we have initialized the elements of the array, we can access the properties and methods of the Student objects
+        students[0].name = "Alice"; // this will assign the value "Alice" to the name property of the first Student object in the array,
+        students[1].name = "Bob"; // this will assign the value "Bob" to the name property of the second Student object in the array,
+        students[2].name = "Charlie"; // this will assign the value "Charlie" to the name property of the third Student object in the array,
+        System.out.println(students[0].name); // this will print the name of the first Student object in the array, which is "Alice",
+        System.out.println(students[1].name); // this will print the name of the second Student object in the array, which is "Bob",
+        System.out.println(students[2].name); // this will print the name of the third Student object in the array, which is "Charlie",
+        System.out.println(students[0].age); // this will print the age of the first Student object in the array, which is 0, because we have not assigned any value to the age property yet, and it is initialized with the default value of int type, which is 0,
+
+    }
+
+    static void studentsArraySecondInitialize() {
+        Student[] students = {new Student(), new Student(), new Student()}; // this creates an array of Student objects with a size of 3, and initializes the elements with new Student objects,
+        // now we have initialized the elements of the array, we can access the properties and methods of the Student objects
+        students[0].name = "Alice"; // this will assign the value "Alice" to the name property of the first Student object in the array,
+        students[1].name = "Bob"; // this will assign the value "Bob" to the name property of the second Student object in the array,
+        students[2].name = "Charlie"; // this will assign the value "Charlie" to the name property of the third Student object in the array,
+        System.out.println(students[0].name); // this will print the name of the first Student object in the array, which is "Alice",
+        System.out.println(students[1].name); // this will print the name of the second Student object in the array, which is "Bob",
+        System.out.println(students[2].name); // this will print the name of the third Student object in the array, which is "Charlie",
+    }
+
+    static void studentArrayThirdOption() {
+        Student[] students = new Student[]{new Student(), new Student(), new Student()}; // this creates an array of Student objects with a size of 3, and initializes the elements with new Student objects,
+        // now we have initialized the elements of the array, we can access the properties and methods of the Student objects
+        students[0].name = "Alice"; // this will assign the value "Alice" to the name property of the first Student object in the array,
+        students[1].name = "Bob"; // this will assign the value "Bob" to the name property of the second Student object in the array,
+        students[2].name = "Charlie"; // this will assign the value "Charlie" to the name property of the third Student object in the array,
+        System.out.println(students[0].name); // this will print the name of the first Student object in the array, which is "Alice",
+        System.out.println(students[1].name); // this will print the name of the second Student object in the array, which is "Bob",
+        System.out.println(students[2].name); // this will print the name of the third Student object in the array, which is "Charlie",
+    }
+    static void differentArrayOptions() {
+        char[] chars = {'A', 'B', 'C'}; // this creates an array of char with a size of 3, and initializes the elements with 'A', 'B', and 'C',
+        String[] strings = {"Hello", "World"}; // this creates an array of String
+        // with a size of 2, and initializes the elements with "Hello" and "World",
+        double[] doubles = {3.14, 2.718, 1.618}; // this creates an array of double with a size of 3, and initializes the elements with
+        // 3.14, 2.718, and 1.618,
+        boolean[] booleans = {true, false, true}; // this creates an array of boolean with a size of 3, and initializes the elements with true, false, and true
+
     }
 }
 /*
